@@ -1,0 +1,21 @@
+Java is an object-oriented programming language.
+
+Encapsulation hides internal implementation details.
+
+Abstraction exposes essential functionality while hiding implementation complexity.
+
+Polymorphism allows objects to take different forms.
+
+HashMap stores key-value pairs and is not thread-safe.
+
+ConcurrentHashMap supports concurrent access by multiple threads.
+
+ArrayList uses a resizable array internally.
+
+LinkedList uses a doubly linked list internally.
+
+Java Streams support functional-style collection processing.
+
+CompletableFuture supports asynchronous programming.
+
+The JVM garbage collector automatically reclaims unreachable objects.

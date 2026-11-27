@@ -1,0 +1,19 @@
+Spring Boot simplifies the development of Spring applications.
+
+Dependency injection allows objects to receive their dependencies externally.
+
+Constructor injection is recommended for mandatory dependencies.
+
+@Component identifies a Spring-managed component.
+
+@Service identifies a service-layer component.
+
+@Repository identifies a persistence-layer component.
+
+@RestController is used to create REST APIs.
+
+@Transactional defines transactional boundaries.
+
+Spring Boot Actuator provides monitoring and health endpoints.
+
+Spring Security supports authentication and authorisation.

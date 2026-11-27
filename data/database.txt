@@ -1,0 +1,19 @@
+PostgreSQL is a relational database.
+
+MongoDB is a document-oriented NoSQL database.
+
+Indexes improve query performance but introduce storage and write overhead.
+
+ACID stands for Atomicity, Consistency, Isolation and Durability.
+
+Database transactions help maintain data consistency.
+
+Connection pooling allows applications to reuse database connections.
+
+EXPLAIN ANALYZE can help investigate PostgreSQL query performance.
+
+An INNER JOIN returns matching rows from both tables.
+
+A LEFT JOIN returns all rows from the left table and matching rows from the right table.
+
+Database normalisation reduces data redundancy.

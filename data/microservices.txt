@@ -1,0 +1,17 @@
+Microservices are independently deployable services.
+
+An API Gateway provides a common entry point for clients.
+
+A circuit breaker prevents repeated calls to a failing downstream service.
+
+Kafka supports asynchronous event-driven communication.
+
+Docker packages applications into containers.
+
+Kubernetes manages container deployment, scaling and orchestration.
+
+Distributed tracing helps investigate requests across multiple services.
+
+Idempotency ensures repeated operations have the same intended effect.
+
+Retry mechanisms should be used carefully to avoid overloading downstream services.
