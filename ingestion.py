@@ -1,9 +1,12 @@
 import glob
-
+import os
 from langchain_unstructured import UnstructuredLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
+from dotenv import load_dotenv
+
+load_dotenv()
 
 files = glob.glob("./data/*.txt")
 
@@ -44,19 +47,34 @@ embeddings = OllamaEmbeddings(
 )
 
 # Generate an embedding for the first chunk
-sample_vector = embeddings.embed_query(
-    texts[0].page_content
+# sample_vector = embeddings.embed_query(
+#     texts[0].page_content
+# )
+#
+# print(f"First 10 values: {sample_vector[:10]}")
+# print(f"Embedding dimensions: {len(sample_vector)}")
+#
+# chunk_contents = [chunk.page_content for chunk in texts]
+#
+# sample_list_vectors = embeddings.embed_documents(
+#     chunk_contents
+# )
+#
+# print(f"Total chunks: {len(texts)}")
+# print(f"Total vectors: {len(sample_list_vectors)}")
+# print(f"Vector dimensions: {len(sample_list_vectors[0])}")
+
+collection_name = os.environ["COLLECTION_NAME"]
+
+vector_store = Chroma(
+    collection_name=collection_name,
+    embedding_function=embeddings,
+    persist_directory="./chroma_langchain_db",
 )
 
-print(f"First 10 values: {sample_vector[:10]}")
-print(f"Embedding dimensions: {len(sample_vector)}")
+ids = vector_store.add_documents(documents=texts)
+print(f"Documents added: {len(ids)}")
+data = vector_store.get()
+print(f"Total stored documents: {len(data['ids'])}")
 
-chunk_contents = [chunk.page_content for chunk in texts]
-
-sample_list_vectors = embeddings.embed_documents(
-    chunk_contents
-)
-
-print(f"Total chunks: {len(texts)}")
-print(f"Total vectors: {len(sample_list_vectors)}")
-print(f"Vector dimensions: {len(sample_list_vectors[0])}")
+print("Ingestion completed successfully")

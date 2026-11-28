@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "en-core-web-sm",
+    "langchain>=1.5.2",
     "langchain-chroma>=1.2.0",
     "langchain-ollama>=1.2.0",
     "langchain-text-splitters>=1.2.0",
