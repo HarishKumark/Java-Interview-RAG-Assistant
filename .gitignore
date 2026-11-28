@@ -224,3 +224,18 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 chroma_db/
+# ChromaDB
+chroma_langchain_db/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Environment
+.env
+.venv/
+
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
